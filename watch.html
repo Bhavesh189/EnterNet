@@ -4,167 +4,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhavesh</title>
+    <meta name="description" content="Watch a title on EnterNet — a Netflix-style streaming demo built with HTML, CSS and vanilla JavaScript." />
+    <title>Watch — EnterNet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8b64c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="watch.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
+    <!-- Desktop navigation -->
+    <header class="nav">
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html">Home</a>
+            <a href="account.html">Account</a>
+            <a href="history.html">History</a>
+            <a href="setting.html">Settings</a>
+        </nav>
+        <a class="signout" href="index.html">Sign out</a>
+    </header>
+
+    <!-- Mobile header -->
     <div class="heading">
-        <div class="three">
-            <i class="fa-solid fa-bars" id="bars"></i>
-        </div>
-        <div class="e">
-            EnterNet</div>
-        <div class="cross"><i class="fa-solid fa-xmark" id="cross"></i></div>
+        <button class="icon-btn" id="bars" aria-label="Open menu">&#9776;</button>
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <button class="icon-btn" id="cross" aria-label="Close menu" hidden>&#10005;</button>
     </div>
-    <div class="mnav">
+    <div class="mnav" id="mnav">
         <div class="b">
-            <h1> EnterNet </h1>
-            <div class="hm">
-                <a href="#"> <span> Home</span></a>
-                <a href="#"> <span> Account</span></a>
-                <a href="history.html"> <span> History</span></a>
-                <a href="setting.html"> <span> Settings</span></a>
-            </div>
+            <p class="logo">Enter<span>Net</span></p>
+            <nav class="hm" aria-label="Mobile navigation">
+                <a href="home.html">Home</a>
+                <a href="account.html">Account</a>
+                <a href="history.html">History</a>
+                <a href="setting.html">Settings</a>
+                <a href="index.html">Sign out</a>
+            </nav>
         </div>
     </div>
-    <!-- Video Dekhne ka Space  -->
-    <div class="video">
-        <video controls>
-            <source src="sample-30s.mp4" type="video/mp4">
-        </video>
-    </div>
-    <div class="name">
-        <h2> KGF 2</h2>
-        <p> Description: This is the trailer of KGF chapter 2 movie. Enjoy watching!</p>
-    </div>
-    <div class="similarVideos">
-        <h2> Similar Movies</h2>
-    </div>
-    <!-- Movies List -->
-    <div class="moviesList">
-        <a href="#">
-            <div class="movie1"><img src="l.jpg">
-            <div class="name">KGF 2</div>
+
+    <main class="page">
+        <a class="back" href="home.html">&larr; Back to browse</a>
+
+        <!-- Player -->
+        <div class="video">
+            <video id="player" controls preload="metadata" poster="b.jpg">
+                <source src="sample-30s.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <section class="details">
+            <h1 id="titleHeading">The Batman</h1>
+            <p class="meta" id="titleMeta">2022 &middot; Action &middot; Crime</p>
+            <p class="desc" id="titleDesc">Two years into his war on crime, Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city's elite.</p>
+            <p class="demo-note">Demo stream — the catalogue preview plays a 30-second sample clip.</p>
+        </section>
+
+        <section class="similar">
+            <h2>More like this</h2>
+            <div class="moviesList">
+                <a class="movie" href="watch.html?title=the-batman">
+                    <img src="b.jpg" alt="The Batman poster" loading="lazy">
+                    <span class="name">The Batman</span>
+                </a>
+                <a class="movie" href="watch.html?title=kishkindhapuri">
+                    <img src="l.jpg" alt="Kishkindhapuri poster" loading="lazy">
+                    <span class="name">Kishkindhapuri</span>
+                </a>
+                <a class="movie" href="watch.html?title=antony">
+                    <img src="p.jpg" alt="Antony poster" loading="lazy">
+                    <span class="name">Antony</span>
+                </a>
+                <a class="movie" href="watch.html?title=junior">
+                    <img src="t.jpg" alt="Junior poster" loading="lazy">
+                    <span class="name">Junior</span>
+                </a>
+                <a class="movie" href="watch.html?title=dna">
+                    <img src="y.jpg" alt="DNA poster" loading="lazy">
+                    <span class="name">DNA</span>
+                </a>
+                <a class="movie" href="watch.html?title=siren">
+                    <img src="movies1.jpg" alt="Siren poster" loading="lazy">
+                    <span class="name">Siren</span>
+                </a>
             </div>
-        </a>
-        <a href="#">
-            <div class="movie2"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie3"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie4"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie5"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie6"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie7"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie8"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie1"><img src="l.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie2"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie3"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie4"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie5"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie6"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie7"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie8"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie1"><img src="l.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie2"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie3"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie4"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie5"><img src="b.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie6"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie7"><img src="p.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-        <a href="#">
-            <div class="movie8"><img src="t.jpg">
-            <div class="name">KGF 2</div>
-            </div>
-        </a>
-    </div>
+        </section>
+    </main>
+
     <script src="watch.js"></script>
 </body>
 
