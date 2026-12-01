@@ -1,50 +1,22 @@
-// EnterNet — watch page: mobile drawer, title details from the catalogue,
-// and the autoplay preference saved on the Settings page.
+// EnterNet — watch page: mobile drawer, title details from the shared
+// catalogue, resume playback, My List, star ratings, and the autoplay
+// preference saved on the Settings page.
 
-const CATALOG = {
-    "the-batman": {
-        title: "The Batman",
-        year: 2022,
-        genre: "Action · Crime",
-        poster: "b.jpg",
-        desc: "Two years into his war on crime, Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city's elite."
-    },
-    "kishkindhapuri": {
-        title: "Kishkindhapuri",
-        year: 2025,
-        genre: "Horror · Mystery",
-        poster: "l.jpg",
-        desc: "A radio jockey and his crew spend a night inside a haunted village mansion, where every broadcast seems to wake something that was listening."
-    },
-    "antony": {
-        title: "Antony",
-        year: 2023,
-        genre: "Action · Drama",
-        poster: "p.jpg",
-        desc: "A hardened enforcer raised in the world of crime must protect the family he has built when his past returns to settle its debts."
-    },
-    "junior": {
-        title: "Junior",
-        year: 2025,
-        genre: "Drama · Family",
-        poster: "t.jpg",
-        desc: "A carefree young man from a wealthy family learns what responsibility means when his father's empire — and his own future — are put to the test."
-    },
-    "dna": {
-        title: "DNA",
-        year: 2025,
-        genre: "Crime · Thriller",
-        poster: "y.jpg",
-        desc: "Two strangers' lives collide after a single night, unravelling a chain of events neither of them can escape."
-    },
-    "siren": {
-        title: "Siren",
-        year: 2024,
-        genre: "Action · Thriller",
-        poster: "movies1.jpg",
-        desc: "An ambulance driver with a violent past is forced back into the world he left behind to protect the people he loves."
+const CATALOG = window.EnterNetCatalog.TITLES;
+
+// Toasts come from the shared nav script; degrade silently without it.
+function toast(message, type) {
+    if (window.EnterNet && window.EnterNet.showToast) {
+        window.EnterNet.showToast(message, type);
     }
-};
+}
+
+function formatTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds));
+    const minutes = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${minutes}:${String(secs).padStart(2, "0")}`;
+}
 
 // Mobile drawer.
 const navbar = document.getElementById("mnav");
@@ -90,12 +62,110 @@ document.querySelectorAll(".moviesList .movie").forEach((card) => {
     }
 });
 
-// Autoplay next title: when the sample clip ends, move to the next title in
-// the catalogue — but only if the viewer enabled it in Settings.
 const player = document.getElementById("player");
+
+// ---------- Resume playback ----------
+// Where the viewer left off is saved while watching (below). On load, jump
+// back to that spot instead of starting over.
+const savedProgress = window.EnterNetCatalog.loadProgress()[currentSlug];
+let resumed = false;
+
+player.addEventListener("loadedmetadata", () => {
+    if (resumed || !savedProgress) return;
+    const savedTime = savedProgress.t;
+    const duration = player.duration || savedProgress.d;
+    if (savedTime > 10 && duration > 0 && savedTime / duration < 0.95) {
+        player.currentTime = savedTime;
+        resumed = true;
+        toast(`Resumed ${entry.title} from ${formatTime(savedTime)}.`, "info");
+    }
+});
+
+// ---------- Continue Watching + History ----------
+// Save progress every few seconds while watching (not on every frame —
+// localStorage writes are cheap, but there is no reason to do hundreds).
+// Watching at least ten seconds counts as a real watch, so the title joins
+// the History page.
+let historyRecorded = false;
+let lastSavedSecond = -10;
+
+player.addEventListener("timeupdate", () => {
+    if (!player.duration || Number.isNaN(player.duration)) return;
+    if (player.currentTime - lastSavedSecond >= 5) {
+        lastSavedSecond = Math.floor(player.currentTime);
+        window.EnterNetCatalog.saveProgress(currentSlug, player.currentTime, player.duration);
+    }
+    if (!historyRecorded && player.currentTime >= 10) {
+        historyRecorded = true;
+        window.EnterNetCatalog.recordHistory(currentSlug);
+    }
+});
+
+// Autoplay next title: when the sample clip ends, move to the next title in
+// the catalogue — but only if the viewer enabled it in Settings. A finished
+// title leaves Continue Watching either way.
 player.addEventListener("ended", () => {
+    window.EnterNetCatalog.clearProgress(currentSlug);
+    window.EnterNetCatalog.recordHistory(currentSlug);
     if (!settings.autoplayNext) return;
-    const slugs = Object.keys(CATALOG);
+    const slugs = window.EnterNetCatalog.ORDER;
     const next = slugs[(slugs.indexOf(currentSlug) + 1) % slugs.length];
     window.location.href = `watch.html?title=${next}`;
 });
+
+// ---------- My List ----------
+const myListBtn = document.getElementById("myListBtn");
+
+function renderMyListBtn() {
+    const saved = window.EnterNetCatalog.loadMyList().includes(currentSlug);
+    myListBtn.textContent = saved ? "✓ In My List" : "+ My List";
+    myListBtn.classList.toggle("saved", saved);
+    myListBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+}
+
+myListBtn.addEventListener("click", () => {
+    const added = window.EnterNetCatalog.toggleMyList(currentSlug);
+    renderMyListBtn();
+    toast(
+        added ? `Added ${entry.title} to My List.` : `Removed ${entry.title} from My List.`,
+        added ? "success" : "info"
+    );
+});
+
+renderMyListBtn();
+
+// ---------- Star rating (1–5, saved per title) ----------
+const starRating = document.getElementById("starRating");
+const ratingValue = document.getElementById("ratingValue");
+const starButtons = Array.from(starRating.querySelectorAll(".star"));
+
+function renderStars() {
+    const rating = window.EnterNetCatalog.loadRatings()[currentSlug] || 0;
+    starButtons.forEach((button) => {
+        const stars = Number(button.dataset.stars);
+        button.classList.toggle("filled", stars <= rating);
+        button.setAttribute("aria-checked", stars === rating ? "true" : "false");
+    });
+    ratingValue.textContent = rating === 0
+        ? "Not rated yet"
+        : `Your rating: ${rating} out of 5`;
+}
+
+starRating.addEventListener("click", (event) => {
+    const button = event.target.closest(".star");
+    if (!button) return;
+    const stars = Number(button.dataset.stars);
+    const current = window.EnterNetCatalog.loadRatings()[currentSlug] || 0;
+    // Tapping the current rating clears it again.
+    const next = stars === current ? 0 : stars;
+    window.EnterNetCatalog.saveRating(currentSlug, next);
+    renderStars();
+    toast(
+        next === 0
+            ? `Rating cleared for ${entry.title}.`
+            : `You rated ${entry.title} ${next} out of 5.`,
+        "success"
+    );
+});
+
+renderStars();
