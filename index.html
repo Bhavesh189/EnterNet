@@ -4,179 +4,46 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
+    <meta name="description" content="Sign in to EnterNet — a Netflix-style streaming demo built with HTML, CSS and vanilla JavaScript." />
+    <title>Sign in — EnterNet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8b64c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="st.css" />
 </head>
 
 <body>
+    <!-- Decorative background grid, filled in by s.js -->
+    <div class="grid" id="bgGrid" aria-hidden="true"></div>
 
-    <div class="grid">
+    <main class="box">
+        <a class="logo" href="index.html">Enter<span>Net</span></a>
+        <h1>Sign in</h1>
+        <p class="subtitle">Welcome back. Pick up right where you left off.</p>
 
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
+        <form class="e" id="loginForm" novalidate>
+            <label class="field">
+                <span class="field-label">Username</span>
+                <input type="text" id="user" autocomplete="username" placeholder="Your username" />
+            </label>
+            <label class="field">
+                <span class="field-label">Password</span>
+                <input type="password" id="pass" autocomplete="current-password" placeholder="Your password" />
+            </label>
 
+            <p class="error" id="loginError" role="alert" hidden></p>
 
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
+            <label class="remember">
+                <input type="checkbox" id="r" />
+                <span>Remember me</span>
+            </label>
 
+            <button type="button" id="loginBtn">Sign in</button>
+        </form>
 
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-
-
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-        <div class="c"></div>
-    </div>
-
-
-    <div class="box">
-        <h1>Login</h1>
-
-        <div class="e">
-            <input type="text" placeholder="Username" id ="user">
-            <input type="password" placeholder="Password" id="pass">
-            <div class="x">
-                <input type="checkbox" class="Bhavesh" id = "r"><h3> Remember</h6>
-            </div>
-            <button id = "loginBtn">Submit</button>
-            <h2>Not Registered? Click Here To Sign Up</h2>
-        </div>
-    </div>
+        <p class="demo-hint">Demo account — username <strong>bhavesh</strong>, password <strong>demonking</strong></p>
+        <p class="signup">New to EnterNet? <a href="#" id="signUpLink">Create a demo account</a></p>
+    </main>
 
     <script src="s.js"></script>
-
 </body>
 
 </html>
