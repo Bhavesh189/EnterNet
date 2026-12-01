@@ -4,301 +4,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnterNet</title>
+    <meta name="description" content="EnterNet — browse featured films and series. A Netflix-style streaming demo built with HTML, CSS and vanilla JavaScript." />
+    <title>Browse — EnterNet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8b64c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="s.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
-    <!-- For Laptop  -->
-    <div class="nav">
-        <h1> Enter<span class="net">Net</span> </h1>
-        <div class="h">
-            <a href="#"> <span> Home</span></a>
-            <a href="account.html"> <span> Account</span></a>
-            <a href="history.html"> <span> History</span></a>
-            <a href="setting.html"> <span> Settings</span></a>
+    <!-- Desktop navigation -->
+    <header class="nav">
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html" class="active" aria-current="page">Home</a>
+            <a href="account.html">Account</a>
+            <a href="history.html">History</a>
+            <a href="setting.html">Settings</a>
+        </nav>
+        <a class="signout" href="index.html">Sign out</a>
+    </header>
+
+    <!-- Mobile header -->
+    <div class="heading">
+        <button class="icon-btn" id="bars" aria-label="Open menu">&#9776;</button>
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <button class="icon-btn" id="cross" aria-label="Close menu" hidden>&#10005;</button>
+    </div>
+    <div class="mnav" id="mnav">
+        <div class="b">
+            <p class="logo">Enter<span>Net</span></p>
+            <nav class="hm" aria-label="Mobile navigation">
+                <a href="home.html" class="active">Home</a>
+                <a href="account.html">Account</a>
+                <a href="history.html">History</a>
+                <a href="setting.html">Settings</a>
+                <a href="index.html">Sign out</a>
+            </nav>
         </div>
     </div>
 
-    <!-- For Mobile  -->
-    <div class="heading">
-        <div class="three">
-            <i class="fa-solid fa-bars" id="bars"></i>
-        </div>
-        <div class="e">
-            Enter<span class="net">Net</span>
-        </div>
-        <div class="cross"><i class="fa-solid fa-xmark" id="cross"></i></div>
-    </div>
-    <div class="mnav">
-        <div class="b">
-            <h1> Enter<span class="net">Net</span> </h1>
-            <div class="hm">
-                <a href="#"> <span> Home</span></a>
-                <a href="account.html"> <span> Account</span></a>
-                <a href="history.html"> <span> History</span></a>
-                <a href="setting.html"> <span> Settings</span></a>
+    <!-- Featured titles -->
+    <section class="tops" aria-label="Featured titles">
+        <a href="watch.html?title=the-batman" class="top1 slide">
+            <img src="b.jpg" alt="The Batman poster">
+            <div class="name">
+                <h2>The Batman</h2>
+                <p>2022 &middot; Action &middot; Crime</p>
+                <span class="watch-cta">Watch now</span>
             </div>
-        </div>
-    </div>
-    <!-- Top Images  -->
-    <div class="tops">
-        <a href="watch.html">
-            <div class="top1"><img src="b.jpg">
-                <div class="name">
-                    <h2> KGF 2</h2>
-                    <p> Horror</p>
-                </div>
         </a>
+        <a href="watch.html?title=kishkindhapuri" class="top2 slide">
+            <img src="l.jpg" alt="Kishkindhapuri poster">
+            <div class="name">
+                <h2>Kishkindhapuri</h2>
+                <p>2025 &middot; Horror &middot; Mystery</p>
+                <span class="watch-cta">Watch now</span>
+            </div>
+        </a>
+        <a href="watch.html?title=antony" class="top3 slide">
+            <img src="p.jpg" alt="Antony poster">
+            <div class="name">
+                <h2>Antony</h2>
+                <p>2023 &middot; Action &middot; Drama</p>
+                <span class="watch-cta">Watch now</span>
+            </div>
+        </a>
+        <a href="watch.html?title=dna" class="top4 slide">
+            <img src="y.jpg" alt="DNA poster">
+            <div class="name">
+                <h2>DNA</h2>
+                <p>2025 &middot; Crime &middot; Thriller</p>
+                <span class="watch-cta">Watch now</span>
+            </div>
+        </a>
+    </section>
+
+    <!-- Search -->
+    <div class="toolbar">
+        <label class="search" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+            <input type="search" id="searchInput" placeholder="Search titles or genres…" autocomplete="off">
+        </label>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
     </div>
-    <a href="watch.html">
-        <div class="top2"><img src="l.jpg">
-            <div class="name">
-                <h2> KGF 3</h2>
-                <p> Horror</p>
-            </div>
-    </a>
-    </div>
-    <a href="watch.html">
-        <div class="top3"><img src="y.jpg">
-            <div class="name">
-                <h2> KGF 4</h2>
-                <p> Horror</p>
-            </div>
-    </a>
-    </div>
-    <a href="watch.html">
-        <div class="top4"><img src="t.jpg">
-            <div class="name">
-                <h2> KGF 5</h2>
-                <p> Horror</p>
-            </div>
-    </a>
-    </div>
-    </div>
-    <!-- Top Movies  -->
-    <div class="k">
-        <h1>Top Movies</h1>
-    </div>
-    <div class="movies1">
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
+    <p class="no-results" id="noResults" hidden>No titles match your search. Try another title or genre.</p>
+
+    <!-- Top picks -->
+    <section class="row" data-row>
+        <h2 class="row-title">Top picks for you</h2>
+        <div class="movies1">
+            <a class="m1" href="watch.html?title=the-batman" data-title="The Batman" data-genre="Action Crime">
+                <img src="b.jpg" alt="The Batman poster" loading="lazy">
+                <div class="name"><h3>The Batman</h3><p>2022 &middot; Action</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=kishkindhapuri" data-title="Kishkindhapuri" data-genre="Horror Mystery">
+                <img src="l.jpg" alt="Kishkindhapuri poster" loading="lazy">
+                <div class="name"><h3>Kishkindhapuri</h3><p>2025 &middot; Horror</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=antony" data-title="Antony" data-genre="Action Drama">
+                <img src="p.jpg" alt="Antony poster" loading="lazy">
+                <div class="name"><h3>Antony</h3><p>2023 &middot; Action</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=junior" data-title="Junior" data-genre="Drama Family">
+                <img src="t.jpg" alt="Junior poster" loading="lazy">
+                <div class="name"><h3>Junior</h3><p>2025 &middot; Drama</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=dna" data-title="DNA" data-genre="Crime Thriller">
+                <img src="y.jpg" alt="DNA poster" loading="lazy">
+                <div class="name"><h3>DNA</h3><p>2025 &middot; Thriller</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=siren" data-title="Siren" data-genre="Action Thriller">
+                <img src="movies1.jpg" alt="Siren poster" loading="lazy">
+                <div class="name"><h3>Siren</h3><p>2024 &middot; Thriller</p></div>
+            </a>
         </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
+    </section>
+
+    <!-- Hollywood -->
+    <section class="row" data-row>
+        <h2 class="row-title">Hollywood</h2>
+        <div class="movies1">
+            <a class="m1" href="watch.html?title=the-batman" data-title="The Batman" data-genre="Action Crime">
+                <img src="b.jpg" alt="The Batman poster" loading="lazy">
+                <div class="name"><h3>The Batman</h3><p>2022 &middot; Action</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=siren" data-title="Siren" data-genre="Action Thriller">
+                <img src="movies1.jpg" alt="Siren poster" loading="lazy">
+                <div class="name"><h3>Siren</h3><p>2024 &middot; Thriller</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=dna" data-title="DNA" data-genre="Crime Thriller">
+                <img src="y.jpg" alt="DNA poster" loading="lazy">
+                <div class="name"><h3>DNA</h3><p>2025 &middot; Thriller</p></div>
+            </a>
         </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
+    </section>
+
+    <!-- Indian cinema -->
+    <section class="row" data-row>
+        <h2 class="row-title">Indian cinema</h2>
+        <div class="movies1">
+            <a class="m1" href="watch.html?title=kishkindhapuri" data-title="Kishkindhapuri" data-genre="Horror Mystery">
+                <img src="l.jpg" alt="Kishkindhapuri poster" loading="lazy">
+                <div class="name"><h3>Kishkindhapuri</h3><p>2025 &middot; Horror</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=antony" data-title="Antony" data-genre="Action Drama">
+                <img src="p.jpg" alt="Antony poster" loading="lazy">
+                <div class="name"><h3>Antony</h3><p>2023 &middot; Action</p></div>
+            </a>
+            <a class="m1" href="watch.html?title=junior" data-title="Junior" data-genre="Drama Family">
+                <img src="t.jpg" alt="Junior poster" loading="lazy">
+                <div class="name"><h3>Junior</h3><p>2025 &middot; Drama</p></div>
+            </a>
         </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-    </div>
-    <!-- Hollywood Movies  -->
-    <div class="k">
-        <h1>Hollywood Movies</h1>
-    </div>
-    <div class="movies1">
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-    </div>
-    <!--Bollywood Movies  -->
-    <div class="k">
-        <h1>Bollywood Movies</h1>
-    </div>
-    <div class="movies1">
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="y.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="t.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="b.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="l.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-        <div class="m1">
-            <img src="p.jpg">
-            <div class="name">
-                <h2> Movie 1</h2>
-            </div>
-        </div>
-    </div>
+    </section>
+
+    <footer class="footer">
+        <p><strong>EnterNet</strong> — a front-end streaming demo built with HTML, CSS and vanilla JavaScript.</p>
+        <p>Poster artwork belongs to the respective studios and is used here as demo placeholder art. The catalogue plays a 30-second sample clip.</p>
+    </footer>
+
     <script src="home.js"></script>
 </body>
 
