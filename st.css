@@ -1,186 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #333;
-    overflow-x: hidden;
-    overflow-y: hidden;
+:root {
+    --bg: #0e0d0b;
+    --surface: #1a1815;
+    --surface-2: #242019;
+    --text: #f5f1e8;
+    --muted: #b3aa9a;
+    --accent: #e8b64c;
+    --accent-hover: #f2c96b;
+    --accent-ink: #1a1405;
+    --border: #2e2a24;
+    --error: #e07856;
 }
 
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Decorative background grid */
 .grid {
     display: grid;
-    grid-template-columns: repeat(18, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .grid .c {
-    background-color: #000000;
-    border: 1px solid #79ff75;
-    box-shadow: 0 0 60px rgba(255, 33, 33, 0.3), 0 0 100px rgba(255, 190, 25, 0.5);
-    padding: 16px;
-    text-align: center;
-    height: 13vh;
-    width: 10vw;
-    transition: background-position 0.3s;
+    background-color: #0e0d0b;
+    border: 1px solid rgba(232, 182, 76, 0.10);
+    min-height: 88px;
+    transition: background-color 0.3s ease;
 }
 
 .grid .c:hover {
-    background-color: #79ff75;
+    background-color: rgba(232, 182, 76, 0.12);
 }
 
+/* Sign-in card */
 .box {
-    height: 55vh;
-    width: 45vw;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    position: absolute;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    z-index: 1;
+    width: min(430px, 92vw);
+    margin: 0 auto;
+    top: 50vh;
+    transform: translateY(-50%);
+    background-color: rgba(26, 24, 21, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
-    color: rgb(81, 40, 40);
-    background-color: #000000;
-    border-radius: 12px;
-    border: 2px solid blue;
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+    align-items: stretch;
+    gap: 8px;
 }
 
-.Bhavesh {
-    cursor: pointer;
+.logo {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-align: center;
 }
 
-.x {
-    display: flex;
-    font-size: 1.3rem;
-    position : relative;
-    top : 5% !important;
-    align-items: center;
-    gap: 15px;
-    justify-content: flex-start;
-    width: 90%;
-}
-
-.box h2 {
-    color: white;
-    font-size: 1.3rem;
-    cursor: pointer;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.box h2:hover {
-    color: #79ff75;
-    transform: scale(1.05);
+.logo span {
+    color: var(--accent);
 }
 
 .box h1 {
-    color: red;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 2.5rem;
-    top: 15px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 6px;
 }
 
-.box .e {
-    color: #79ff75;
-    width: 100%;
+.subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.e {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.field input {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+    color: #7d7466;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232, 182, 76, 0.25);
+}
+
+.field input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.error {
+    color: var(--error);
+    font-size: 0.9rem;
+    background-color: rgba(224, 120, 86, 0.10);
+    border: 1px solid rgba(224, 120, 86, 0.4);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.remember {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.box .e input[type="text"],
-.box .e input[type="password"] {
-    position : relative;
-    top : 10% !important;
-    font-size: 1.5rem;
-    padding: 10px;
-    border: none;
-    border-radius: 15px;
-    background-color: #ffffff;
-    width: 85%;
-}
-
-.box .e button {
-    font-size: 1.6rem;
-    padding: 10px;
-    border: none;
-    border-radius: 15px;
-    background: linear-gradient(to top right, blue 45%, green 55%);
-    color: white;
-    width: 85%;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
     cursor: pointer;
-    transition: background-position 0.3s ease, transform 0.3s ease;
+    width: fit-content;
 }
 
-.box .e button:hover {
-    background: linear-gradient(to top right, green 40%, blue 55%);
-    transform: scale(1.05);
+.remember input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
 }
 
-@media (max-width: 1024px) {
-    .box {
-        width: 60vw;
-        height: 55vh;
-    }
-
-    .grid {
-        grid-template-columns: repeat(12, 1fr);
-    }
+#loginBtn {
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-@media (max-width: 768px) {
-    .box {
-        width: 85vw;
-        height: auto;
-        padding: 35px 20px;
-    }
+#loginBtn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
 
-    .box h1 {
-        font-size: 2rem;
-    }
+#loginBtn:focus-visible {
+    outline: 3px solid rgba(232, 182, 76, 0.5);
+    outline-offset: 2px;
+}
 
-    .box .e input,
-    .box .e button {
-        font-size: 1.2rem;
-    }
+.demo-hint {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    background-color: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px;
+}
 
-    .grid {
-        grid-template-columns: repeat(10, 1fr);
-    }
+.demo-hint strong {
+    color: var(--text);
+    font-weight: 600;
+}
 
-    .grid .c {
-        height: 10vh;
-        width: auto;
-    }
+.signup {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.signup a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup a:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 480px) {
-    .box h1 {
-        font-size: 1.8rem;
-    }
-
-    .box .e {
-        gap: 22px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(6, 1fr);
-    }
-
-    .grid .c {
-        height: 8vh;
-    }
     .box {
-        height: 50vh;
+        padding: 28px 20px 22px;
+    }
+
+    .logo {
+        font-size: 1.6rem;
+    }
+
+    .box h1 {
+        font-size: 1.4rem;
     }
 }
