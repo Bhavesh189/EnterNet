@@ -62,6 +62,7 @@ reduceMotionToggle.addEventListener("change", () => {
 
 document.getElementById("clearHistoryBtn").addEventListener("click", () => {
     localStorage.setItem("enternet.historyCleared", "true");
+    if (window.EnterNetCatalog) window.EnterNetCatalog.clearHistory();
     document.getElementById("historyFeedback").hidden = false;
 });
 
