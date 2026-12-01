@@ -9,9 +9,24 @@ const DEMO_PASSWORD = "demonking";
 const userInput = document.getElementById("user");
 const passInput = document.getElementById("pass");
 const loginBtn = document.getElementById("loginBtn");
+const loginBtnText = loginBtn.querySelector(".btn-text");
+const loginLoader = document.getElementById("loginLoader");
 const rememberCheckbox = document.getElementById("r");
 const errorBox = document.getElementById("loginError");
 const signUpLink = document.getElementById("signUpLink");
+
+// Toasts come from the shared nav script; degrade silently without it.
+function toast(message, type) {
+    if (window.EnterNet && window.EnterNet.showToast) {
+        window.EnterNet.showToast(message, type);
+    }
+}
+
+function setLoading(loading) {
+    loginBtn.disabled = loading;
+    loginBtnText.hidden = loading;
+    loginLoader.hidden = !loading;
+}
 
 // Build the decorative background grid in JavaScript instead of shipping
 // hundreds of empty divs in the HTML.
@@ -48,6 +63,7 @@ function attemptLogin() {
 
     if (!username || !password) {
         showError("Enter your username and password to continue.");
+        toast("Enter your username and password to continue.", "error");
         return;
     }
 
@@ -58,12 +74,23 @@ function attemptLogin() {
         localStorage.removeItem("enternet.username");
     }
 
-    if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
-        sessionStorage.setItem("enternet.signedIn", "true");
-        window.location.href = "home.html";
-    } else {
-        showError("That username or password is incorrect. Use the demo account shown below.");
-    }
+    // Brief loading state so the sign-in feels like a real request.
+    setLoading(true);
+    setTimeout(() => {
+        if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
+            sessionStorage.setItem("enternet.signedIn", "true");
+            toast("Welcome back, Bhavesh! Signing in…", "success");
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 900);
+        } else {
+            setLoading(false);
+            showError("That username or password is incorrect. Use the demo account shown below.");
+            toast("That username or password is incorrect.", "error");
+            passInput.value = "";
+            passInput.focus();
+        }
+    }, 700);
 }
 
 loginBtn.addEventListener("click", attemptLogin);
@@ -82,6 +109,7 @@ signUpLink.addEventListener("click", (event) => {
     passInput.value = DEMO_PASSWORD;
     rememberCheckbox.checked = true;
     clearError();
+    toast("Demo account filled in — press Sign in to continue.", "info");
     loginBtn.focus();
 });
 
