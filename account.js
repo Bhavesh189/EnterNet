@@ -23,3 +23,20 @@ document.getElementById("signOutBtn").addEventListener("click", () => {
     localStorage.removeItem("enternet.username");
     window.location.href = "index.html";
 });
+
+// Mobile drawer (same pattern as the other pages).
+const navbar = document.getElementById("mnav");
+const openButton = document.getElementById("bars");
+const closeButton = document.getElementById("cross");
+
+function setDrawer(open) {
+    navbar.classList.toggle("active", open);
+    openButton.hidden = open;
+    closeButton.hidden = !open;
+}
+
+openButton.addEventListener("click", () => setDrawer(true));
+closeButton.addEventListener("click", () => setDrawer(false));
+navbar.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setDrawer(false);
+});
