@@ -242,6 +242,38 @@ a {
     font-size: 0.9rem;
 }
 
+/* Genre chips — shortcuts that fill the search box */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.chip {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.chip:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.chip.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
 .no-results {
     width: min(1240px, 95vw);
     margin: 24px auto 0;
@@ -330,6 +362,71 @@ a {
 
 .m1:hover img {
     transform: scale(1.06);
+}
+
+/* Wrapper for JavaScript-built cards (Continue Watching, My List):
+   the link plus its remove button live side by side. */
+.m1-wrap {
+    flex: 0 0 auto;
+    width: 180px;
+    position: relative;
+}
+
+.m1-wrap .m1 {
+    width: 100%;
+}
+
+.card-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: rgba(14, 13, 11, 0.85);
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.card-remove:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--surface);
+}
+
+/* Continue Watching progress bar along the bottom edge of the card */
+.m1 .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.m1 .progress span {
+    display: block;
+    height: 100%;
+    background-color: var(--accent);
+}
+
+/* Empty state for the My List row */
+.empty-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
 }
 
 /* ---------- Footer ---------- */
@@ -485,6 +582,10 @@ body.reduce-motion .top1 {
     .m1 {
         width: 132px;
         height: 196px;
+    }
+
+    .m1-wrap {
+        width: 132px;
     }
 
     .m1 .name h3 {
