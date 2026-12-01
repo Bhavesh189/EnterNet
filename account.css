@@ -121,6 +121,12 @@ a {
     border-color: var(--accent);
 }
 
+/* Mobile header / drawer (shown only below 600px) */
+.heading,
+.mnav {
+    display: none;
+}
+
 /* ---------- Profile card ---------- */
 .page {
     position: relative;
@@ -254,20 +260,89 @@ a {
 
 @media (max-width: 600px) {
     body {
-        padding-top: 0;
+        padding-top: 56px;
     }
 
     .nav {
-        position: static;
-    }
-
-    .nav-links,
-    .nav .signout {
         display: none;
     }
 
-    .nav {
-        justify-content: center;
+    .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 56px;
+        padding: 0 12px;
+        background-color: rgba(14, 13, 11, 0.96);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+    }
+
+    .heading .logo {
+        font-size: 1.3rem;
+    }
+
+    .icon-btn {
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.25rem;
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .mnav {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: min(280px, 75vw);
+        position: fixed;
+        top: 0;
+        left: -80vw;
+        background-color: var(--surface);
+        border-right: 1px solid var(--border);
+        transition: left 0.3s ease-in-out;
+        z-index: 2000;
+    }
+
+    .mnav.active {
+        left: 0;
+    }
+
+    .mnav .b {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .mnav .logo {
+        padding: 0 20px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hm {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hm a {
+        color: var(--text);
+        font-size: 1.05rem;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hm a.active {
+        color: var(--accent);
+    }
+
+    .hm a:hover {
+        background-color: var(--surface-2);
     }
 
     .page {
